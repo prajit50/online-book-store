@@ -54,7 +54,17 @@ require 'includes/header.php';
 
     <div class="form-group">
         <label>Password</label>
-        <input type="password" name="password" required>
+        <div class="password-input-wrap">
+            <input id="login-password" type="password" name="password" required autocomplete="current-password">
+            <button class="password-toggle" type="button" aria-label="Show password" aria-pressed="false" aria-controls="login-password">
+                <svg data-eye-open viewBox="0 0 24 24" aria-hidden="true" focusable="false">
+                    <use href="#eye-open"></use>
+                </svg>
+                <svg data-eye-closed viewBox="0 0 24 24" aria-hidden="true" focusable="false" hidden>
+                    <use href="#eye-closed"></use>
+                </svg>
+            </button>
+        </div>
     </div>
 
     <button class="btn" type="submit">Login</button>
