@@ -6,7 +6,7 @@ $page_title = 'My Orders';
 require 'includes/header.php';
 if (isset($_GET['success'])): ?>
     <section class="success-page">
-        <div class="success-mark">✓</div>
+        <div class="success-mark" aria-hidden="true"></div>
         <h1>Order placed successfully</h1>
         <p class="muted">Thank you! We will contact you before delivery.</p><a class="btn" href="orders.php">View order
             history</a>
