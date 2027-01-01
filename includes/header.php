@@ -12,15 +12,19 @@ $page_title = $page_title ?? 'BookNest';
     <link rel="stylesheet" href="css/style.css?v=<?= filemtime(__DIR__ . '/../css/style.css') ?>">
 </head>
 <body>
+    <?php include __DIR__ . '/icons.svg'; ?>
     <header class="site-header">
         <div class="container nav-wrap">
             <a class="logo" href="index.php">Book<span>Nest</span></a>
-            <button class="nav-toggle" aria-label="Toggle navigation">☰</button>
+            <button class="nav-toggle menu-toggle-button" type="button" aria-label="Toggle navigation" aria-expanded="false">
+                <span class="menu-icon" aria-hidden="true"><span></span><span></span><span></span></span>
+            </button>
             <nav class="main-nav">
                 <a href="index.php">Home</a>
                 <a href="books.php">Books</a>
 
                 <?php if (is_logged_in()): ?>
+                    <a href="profile.php">My Profile</a>
                     <?php if (is_user()): ?>
                         <a href="cart.php">Cart <small>(<?= cart_count($conn) ?>)</small></a>
                         <a href="orders.php">Orders</a>
