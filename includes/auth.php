@@ -97,14 +97,10 @@ function cart_count($conn) {
 }
 function book_image_url($image) {
     $image = trim((string) $image);
-    if ($image === '') return 'images/book-placeholder.svg';
-    if (filter_var($image, FILTER_VALIDATE_URL)) return $image;
+    if ($image !== '' && filter_var($image, FILTER_VALIDATE_URL)) return $image;
 
     $normalized = ltrim($image, '/');
     $normalized = preg_replace('#^uploads/?#i', '', $normalized);
-
-    if ($normalized === '') return 'images/book-placeholder.svg';
-    if (strpos($normalized, 'images/') === 0) return $normalized;
 
     $script = $_SERVER['SCRIPT_NAME'] ?? '/';
     $base_dir = rtrim(dirname($script), '/');
@@ -114,6 +110,14 @@ function book_image_url($image) {
     }
 
     $base_url = rtrim($base_dir, '/');
+    if ($normalized === '') {
+        $normalized = 'images/book-placeholder.svg';
+    }
+
+    if (strpos($normalized, 'images/') === 0) {
+        return ($base_url === '' || $base_url === '.' ? '' : $base_url) . '/' . $normalized;
+    }
+
     if ($base_url === '' || $base_url === '.') {
         return '/uploads/' . $normalized;
     }
