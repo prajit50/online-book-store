@@ -54,11 +54,9 @@ online-book-store/
 ├── admin/              Administrator pages
 ├── css/style.css        Responsive custom styling
 ├── database/bookstore.sql
-├── diagrams/            Mermaid source for academic diagrams
-├── images/              Placeholder assets
+├── images/              Seeded book covers and fallback placeholder
 ├── includes/            Shared connection, auth, header/footer files
 ├── javascript/script.js Menu and small form interactions
-├── tests/test-cases.md
 ├── uploads/             Uploaded book covers (must be writable)
 └── index.php            Store front
 ```
@@ -68,7 +66,6 @@ online-book-store/
 - Payment is intentionally restricted to Cash on Delivery; no third-party API is used.
 - Make sure `uploads/` is writable by Apache if image uploads fail.
 - The SQL file resets tables during import, so do not import it over important data.
-- Diagram files use Mermaid syntax and can be viewed in GitHub, VS Code Mermaid extensions, or Mermaid Live Editor.
 
 ## Suggested demonstration sequence
 
