@@ -37,7 +37,7 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 
 <div class="admin-actions">
     <h1>Add book</h1>
-    <a href="books.php">← Back to books</a>
+    <a href="books.php"><span class="icon-arrow icon-arrow-left" aria-hidden="true"></span> Back to books</a>
 </div>
 
 <form class="admin-form" method="post" enctype="multipart/form-data">
@@ -125,110 +125,3 @@ if ($_SERVER['REQUEST_METHOD'] === 'POST') {
 </form>
 
 <?php require '../includes/admin-footer.php'; ?>
-        </div>
-
-
-        <div class="form-group">
-
-            <!-- Book cover image -->
-            <label>Cover image</label>
-
-            <!--
-                accept specifies the image types that the browser
-                should allow the user to select.
-            -->
-            <input
-                type="file"
-                name="image"
-                accept="image/jpeg,image/png,image/webp"
-            >
-
-        </div>
-
-    </div>
-
-
-    <!-- Price and Quantity -->
-    <div class="form-row">
-
-        <div class="form-group">
-
-            <!-- Book price -->
-            <label>Price (Rs.) *</label>
-
-            <input
-                type="number"
-                min="0.01"
-                step="0.01"
-                name="price"
-                required
-                value="<?= e($_POST['price'] ?? '') ?>"
-            >
-
-        </div>
-
-
-        <div class="form-group">
-
-            <!-- Number of books in stock -->
-            <label>Quantity *</label>
-
-            <input
-                type="number"
-                min="0"
-                name="quantity"
-                required
-                value="<?= e($_POST['quantity'] ?? '0') ?>"
-            >
-
-        </div>
-
-    </div>
-
-
-    <!-- Book Description -->
-    <div class="form-group">
-
-        <label>Description</label>
-
-        <textarea name="description"><?= e($_POST['description'] ?? '') ?></textarea>
-
-    </div>
-
-
-    <!-- Featured Book Option -->
-    <div class="form-group">
-
-        <label>
-
-            <!--
-                If checked, the book will be marked as featured
-                and can be displayed on the home page.
-            -->
-            <input
-                style="width:auto"
-                type="checkbox"
-                name="featured"
-            >
-
-            Feature on home page
-
-        </label>
-
-    </div>
-
-
-    <!-- Submit button -->
-    <button class="btn">
-        Save book
-    </button>
-
-</form>
-
-
-<?php
-
-// Include the common admin footer
-require '../includes/admin-footer.php';
-
-?>
