@@ -142,7 +142,7 @@ require 'includes/header.php';
 <h1>Checkout</h1>
 
 <div class="checkout-layout">
-    <form class="order-box" method="post">
+    <form class="order-box" method="post" onsubmit="return confirm('Place this order now?')">
         <h2>Delivery information</h2>
 
         <?php if ($error): ?>
