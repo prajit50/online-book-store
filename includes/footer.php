@@ -16,7 +16,7 @@
     </div>
     <p class="copyright">© <?= date('Y') ?> BookNest. BCA 4th Semester Project.</p>
 </footer>
-<script src="javascript/script.js"></script>
+<script src="javascript/script.js?v=<?= filemtime(__DIR__ . '/../javascript/script.js') ?>"></script>
 <script src="javascript/address.js"></script>
 </body>
 </html>
