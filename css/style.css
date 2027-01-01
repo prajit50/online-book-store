@@ -10,6 +10,7 @@
     --danger: #b42318;
     --success: #137333;
     --radius: 14px;
+    --spring: cubic-bezier(.3, 1.6, .5, 1);
 }
 
 * {
@@ -94,8 +95,7 @@ form.form-card::before {
     transform: translateY(-1px);
 }
 
-.nav-register,
-.button {
+.nav-register {
     background: var(--accent) !important;
     color: #fff !important;
     padding: 9px 15px;
@@ -105,9 +105,51 @@ form.form-card::before {
 .nav-toggle,
 .sidebar-toggle {
     display: none;
+    width: 44px;
+    height: 44px;
+    padding: 10px;
     background: transparent;
     border: 0;
-    font-size: 22px
+    border-radius: 10px;
+    color: inherit;
+}
+
+.menu-icon {
+    display: block;
+    position: relative;
+    width: 24px;
+    height: 24px;
+}
+
+.menu-icon span {
+    position: absolute;
+    top: 11px;
+    left: 0;
+    width: 24px;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+    transition: transform .3s var(--spring), opacity .15s ease;
+}
+
+.menu-icon span:first-child {
+    transform: translateY(-7px);
+}
+
+.menu-icon span:last-child {
+    transform: translateY(7px);
+}
+
+.menu-toggle-button[aria-expanded="true"] .menu-icon span:first-child {
+    transform: rotate(45deg);
+}
+
+.menu-toggle-button[aria-expanded="true"] .menu-icon span:nth-child(2) {
+    opacity: 0;
+}
+
+.menu-toggle-button[aria-expanded="true"] .menu-icon span:last-child {
+    transform: rotate(-45deg);
 }
 
 .hero {
@@ -245,12 +287,11 @@ form.form-card::before {
 }
 
 .btn,
-.button,
 button {
     border: 0;
     cursor: pointer;
     font: inherit;
-    transition: background-color .2s ease, transform .2s ease, box-shadow .2s ease;
+    transition: background-color .2s ease, transform .25s var(--spring), box-shadow .2s ease;
 }
 
 .btn {
@@ -264,16 +305,72 @@ button {
 }
 
 .btn:hover,
-.button:hover,
 .nav-register:hover {
     background: linear-gradient(135deg, var(--accent-dark) 0%, #0b4f4b 100%);
     transform: translateY(-2px);
 }
 
+button:hover {
+    transform: translateY(-2px);
+}
+
 .btn:active,
-.button:active,
+button:active,
 .nav-register:active {
-    transform: translateY(0);
+    transform: scale(.96);
+}
+
+/* CSS-drawn arrows and plus signs stay consistent across platforms. */
+.icon-arrow {
+    display: inline-block;
+    width: 9px;
+    height: 9px;
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transition: transform .25s var(--spring);
+}
+
+.icon-arrow-left {
+    transform: rotate(135deg);
+}
+
+.icon-arrow-right {
+    transform: rotate(-45deg);
+}
+
+.admin-actions > a:hover .icon-arrow-left {
+    transform: translateX(-3px) rotate(135deg);
+}
+
+.section-head a:hover .icon-arrow-right {
+    transform: translateX(3px) rotate(-45deg);
+}
+
+.icon-plus {
+    display: inline-block;
+    position: relative;
+    width: 14px;
+    height: 14px;
+    vertical-align: -2px;
+    transition: transform .25s var(--spring);
+}
+
+.icon-plus::before,
+.icon-plus::after {
+    content: "";
+    position: absolute;
+    inset: 6px 0 auto;
+    height: 2px;
+    border-radius: 2px;
+    background: currentColor;
+}
+
+.icon-plus::after {
+    transform: rotate(90deg);
+}
+
+.admin-actions > .btn:hover .icon-plus {
+    transform: rotate(90deg);
 }
 
 .btn-light {
@@ -439,6 +536,52 @@ label {
     font-size: 15px;
 }
 
+.profile-card {
+    padding: 0;
+    overflow: hidden;
+}
+
+.profile-tabs {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    border-bottom: 1px solid rgba(15, 118, 110, 0.12);
+    background: rgba(15, 118, 110, 0.04);
+}
+
+.profile-tabs button {
+    padding: 15px 12px;
+    border-radius: 0;
+    background: transparent;
+    color: var(--muted);
+    font-weight: 700;
+    transition: color .2s ease, background-color .2s ease, box-shadow .2s ease;
+}
+
+.profile-tabs button:hover {
+    transform: none;
+    background: rgba(15, 118, 110, 0.06);
+    color: var(--accent-dark);
+}
+
+.profile-tabs button[aria-selected="true"] {
+    background: #fff;
+    color: var(--accent-dark);
+    box-shadow: inset 0 -3px 0 var(--accent);
+}
+
+.profile-tabs button:focus-visible {
+    outline: 2px solid var(--accent);
+    outline-offset: -2px;
+}
+
+.profile-panel {
+    padding: 28px 30px 24px;
+}
+
+.profile-panel[hidden] {
+    display: none;
+}
+
 .form-group {
     margin-bottom: 16px
 }
@@ -483,12 +626,20 @@ input[aria-invalid="true"] {
 
 .password-toggle:hover,
 .password-toggle:focus-visible {
+    transform: translateY(-50%);
     background: rgba(15, 118, 110, 0.1);
     color: var(--accent-dark);
     outline: none;
 }
 
+.password-toggle:active {
+    transform: translateY(-50%);
+}
+
 .password-toggle svg {
+    position: absolute;
+    top: 50%;
+    left: 50%;
     width: 20px;
     height: 20px;
     fill: none;
@@ -496,10 +647,29 @@ input[aria-invalid="true"] {
     stroke-linecap: round;
     stroke-linejoin: round;
     stroke-width: 1.8;
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
+    transform-origin: center;
+    transition: opacity 160ms ease, transform 160ms ease;
 }
 
 .password-toggle svg[hidden] {
     display: none;
+}
+
+.password-toggle [data-eye-closed] {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.72) rotate(-12deg);
+}
+
+.password-toggle.is-password-visible [data-eye-open] {
+    opacity: 0;
+    transform: translate(-50%, -50%) scale(.72) rotate(12deg);
+}
+
+.password-toggle.is-password-visible [data-eye-closed] {
+    opacity: 1;
+    transform: translate(-50%, -50%) scale(1) rotate(0);
 }
 
 .form-row {
@@ -881,8 +1051,25 @@ tr:last-child td {
     place-items: center;
     background: #e7f6ec;
     color: #176b32;
-    font-size: 30px;
     animation: popIn .45s ease both;
+}
+
+.success-mark::after {
+    content: "";
+    width: 15px;
+    height: 28px;
+    border: solid currentColor;
+    border-width: 0 4px 4px 0;
+    opacity: 0;
+    transform: translateY(-2px) rotate(45deg) scale(.3);
+    animation: checkDraw .45s .1s var(--spring) forwards;
+}
+
+@keyframes checkDraw {
+    to {
+        opacity: 1;
+        transform: translateY(-2px) rotate(45deg) scale(1);
+    }
 }
 
 html {
