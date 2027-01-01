@@ -55,7 +55,7 @@ function home_card($book)
 <section>
     <div class="section-head">
         <h2>Featured books</h2>
-        <a href="books.php">View all →</a>
+        <a href="books.php">View all <span class="icon-arrow icon-arrow-right" aria-hidden="true"></span></a>
     </div>
 
     <div class="book-grid">
@@ -83,7 +83,7 @@ function home_card($book)
 <section>
     <div class="section-head">
         <h2>Latest arrivals</h2>
-        <a href="books.php">View all →</a>
+        <a href="books.php">View all <span class="icon-arrow icon-arrow-right" aria-hidden="true"></span></a>
     </div>
 
     <div class="book-grid">
