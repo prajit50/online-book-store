@@ -2,26 +2,72 @@ document.addEventListener('DOMContentLoaded', function ()
 {
   var navButton = document.querySelector('.nav-toggle'), nav = document.querySelector('.main-nav');
 
-  if (navButton && nav) navButton.addEventListener('click', function ()
-     { nav.classList.toggle('open'); });
+  if (navButton && nav) navButton.addEventListener('click', function () {
+    var isOpen = nav.classList.toggle('open');
+    navButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
 
   var sideButton = document.querySelector('.sidebar-toggle'), sidebar = document.querySelector('.sidebar');
 
-  if (sideButton && sidebar) sideButton.addEventListener('click', function () 
-    { sidebar.classList.toggle('open'); });
+  if (sideButton && sidebar) sideButton.addEventListener('click', function () {
+    var isOpen = sidebar.classList.toggle('open');
+    sideButton.setAttribute('aria-expanded', isOpen ? 'true' : 'false');
+  });
 
   document.querySelectorAll('.password-toggle').forEach(function (button) {
-    button.addEventListener('click', function () {
-      var field = document.getElementById(button.getAttribute('aria-controls'));
-      if (!field) return;
+    var field = document.getElementById(button.getAttribute('aria-controls'));
+    var openIcon = button.querySelector('[data-eye-open]');
+    var closedIcon = button.querySelector('[data-eye-closed]');
 
+    if (!field || !openIcon || !closedIcon) return;
+
+    openIcon.removeAttribute('hidden');
+    closedIcon.removeAttribute('hidden');
+    var passwordVisible = field.type === 'text';
+    button.classList.toggle('is-password-visible', passwordVisible);
+    button.setAttribute('aria-label', passwordVisible ? 'Hide password' : 'Show password');
+    button.setAttribute('aria-pressed', passwordVisible ? 'true' : 'false');
+
+    button.addEventListener('click', function () {
       var showPassword = field.type === 'password';
       field.type = showPassword ? 'text' : 'password';
+      button.classList.toggle('is-password-visible', showPassword);
       button.setAttribute('aria-label', showPassword ? 'Hide password' : 'Show password');
       button.setAttribute('aria-pressed', showPassword ? 'true' : 'false');
-      button.querySelector('[data-eye-open]').hidden = showPassword;
-      button.querySelector('[data-eye-closed]').hidden = !showPassword;
       field.focus();
+    });
+
+  });
+
+  var profileTabs = document.querySelectorAll('[data-profile-tab]');
+  var profilePanels = document.querySelectorAll('[data-profile-panel]');
+
+  function selectProfileTab(tabName, moveFocus) {
+    profileTabs.forEach(function (tab) {
+      var selected = tab.dataset.profileTab === tabName;
+      tab.setAttribute('aria-selected', selected ? 'true' : 'false');
+      tab.tabIndex = selected ? 0 : -1;
+      if (selected && moveFocus) tab.focus();
+    });
+
+    profilePanels.forEach(function (panel) {
+      panel.hidden = panel.dataset.profilePanel !== tabName;
+    });
+  }
+
+  profileTabs.forEach(function (tab) {
+    tab.addEventListener('click', function () {
+      selectProfileTab(tab.dataset.profileTab, false);
+    });
+
+    tab.addEventListener('keydown', function (event) {
+      if (event.key !== 'ArrowLeft' && event.key !== 'ArrowRight') return;
+      event.preventDefault();
+      var tabs = Array.from(profileTabs);
+      var current = tabs.indexOf(tab);
+      var direction = event.key === 'ArrowRight' ? 1 : -1;
+      var next = (current + direction + tabs.length) % tabs.length;
+      selectProfileTab(tabs[next].dataset.profileTab, true);
     });
   });
 
