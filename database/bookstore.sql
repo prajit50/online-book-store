@@ -102,11 +102,11 @@ INSERT INTO categories (name,description) VALUES
 ('Fiction','Stories, novels, and literature'),
 ('Science','Popular science and discovery');
 
-INSERT INTO books (category_id,title,author,isbn,publisher,price,quantity,description,featured) VALUES
-(1,'Learning PHP and MySQL','Robin Nixon','9781491978917','O''Reilly Media',1250.00,14,'A practical introduction to building dynamic database-driven websites with PHP and MySQL.',1),
-(1,'JavaScript: The Definitive Guide','David Flanagan','9781491952023','O''Reilly Media',1850.00,8,'A comprehensive guide to the JavaScript language and browser APIs.',1),
-(2,'Database System Concepts','Abraham Silberschatz','9780078022159','McGraw-Hill',2100.00,10,'Fundamental concepts of database systems, SQL, normalization, and transactions.',1),
-(3,'Computer Networking','James F. Kurose','9780133594140','Pearson',1900.00,6,'A top-down approach to understanding modern computer networks.',0),
-(4,'Artificial Intelligence: A Modern Approach','Stuart Russell','9780134610993','Pearson',2600.00,5,'The classic textbook covering principles and practice of artificial intelligence.',1),
-(5,'The Alchemist','Paulo Coelho','9780061122415','HarperOne',650.00,20,'A timeless novel about pursuing dreams and discovering one''s personal legend.',0),
-(6,'A Brief History of Time','Stephen Hawking','9780553380163','Bantam',780.00,12,'An accessible exploration of the universe, space, and time.',0);
+INSERT INTO books (category_id,title,author,isbn,publisher,price,quantity,description,image,featured) VALUES
+(1,'Learning PHP and MySQL','Robin Nixon','9781491978917','O''Reilly Media',1250.00,14,'A practical introduction to building dynamic database-driven websites with PHP and MySQL.','images/Learning PHP and MySQL.jpg',1),
+(1,'JavaScript: The Definitive Guide','David Flanagan','9781491952023','O''Reilly Media',1850.00,8,'A comprehensive guide to the JavaScript language and browser APIs.','images/JavaScript The Definitive Guide.jpg',1),
+(2,'Database System Concepts','Abraham Silberschatz','9780078022159','McGraw-Hill',2100.00,10,'Fundamental concepts of database systems, SQL, normalization, and transactions.','images/Database System Concepts.jpg',1),
+(3,'Computer Networking','James F. Kurose','9780133594140','Pearson',1900.00,6,'A top-down approach to understanding modern computer networks.','images/Computer Networking.jpg',0),
+(4,'Artificial Intelligence: A Modern Approach','Stuart Russell','9780134610993','Pearson',2600.00,5,'The classic textbook covering principles and practice of artificial intelligence.','images/Artificial Intelligence_ A Modern Approach, 4e.jpg',1),
+(5,'The Alchemist','Paulo Coelho','9780061122415','HarperOne',650.00,20,'A timeless novel about pursuing dreams and discovering one''s personal legend.','images/TheAlchemist.jpg',0),
+(6,'A Brief History of Time','Stephen Hawking','9780553380163','Bantam',780.00,12,'An accessible exploration of the universe, space, and time.','images/A Brief History of Time.jpg',0);
