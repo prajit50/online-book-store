@@ -77,7 +77,7 @@ if (in_array($status, $valid, true)) {
                         <td><?= date('M j, Y', strtotime($o['created_at'])) ?></td>
                         <td>Rs. <?= number_format((float) ($o['total_amount'] ?? 0), 2) ?></td>
                         <td>
-                            <form method="post"><input type="hidden" name="order_id" value="<?= $o['id'] ?>"><select
+                            <form method="post" onsubmit="return confirm('Update the status of order #<?= (int) $o['id'] ?>?')"><input type="hidden" name="order_id" value="<?= $o['id'] ?>"><select
                                     name="status"><?php foreach ($valid as $s): ?>
                                         <option <?= ($o['status'] ?? '') === $s ? 'selected' : '' ?>><?= $s ?></option><?php endforeach; ?>
                                 </select><button class="btn" style="margin-top:6px">Update</button></form>
