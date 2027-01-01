@@ -159,7 +159,7 @@ $items->data_seek(0);
                             </td>
                             <td>Rs. <?= number_format((float) $item['price'], 2) ?></td>
                             <td>
-                                <form class="quantity-form" method="post">
+                                <form class="quantity-form" method="post" onsubmit="return this.elements['quantity'].value !== '0' || confirm('Setting quantity to zero removes this book from your cart. Continue?')">
                                     <input type="hidden" name="action" value="update">
                                     <input type="hidden" name="book_id" value="<?= (int) $item['id'] ?>">
                                     <input type="number" name="quantity" min="0" max="<?= (int) $item['quantity'] ?>" value="<?= (int) $item['cart_quantity'] ?>">
@@ -168,7 +168,7 @@ $items->data_seek(0);
                             </td>
                             <td>Rs. <?= number_format((float) $item['line_total'], 2) ?></td>
                             <td>
-                                <form method="post">
+                                <form method="post" onsubmit="return confirm('Remove this book from your cart?')">
                                     <input type="hidden" name="action" value="remove">
                                     <input type="hidden" name="book_id" value="<?= (int) $item['id'] ?>">
                                     <button class="btn btn-danger" type="submit">Remove</button>
