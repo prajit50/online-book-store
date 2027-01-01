@@ -1,0 +1,340 @@
+@import url("https://fonts.googleapis.com/css2?family=Bricolage+Grotesque:wght@500;700&display=swap");
+
+:root {
+    color-scheme: light;
+    --bg: #e9edf5;
+    --card: #fff;
+    --ink: #17213a;
+    --line: #c9d1e3;
+    --accent: #3546d6;
+    --on: #fff;
+    --spring: cubic-bezier(.3, 1.6, .5, 1);
+}
+
+@media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+        color-scheme: dark;
+        --bg: #121726;
+        --card: #1c2338;
+        --ink: #e8ecf8;
+        --line: #36405f;
+        --accent: #93a0ff;
+        --on: #121726;
+    }
+}
+
+:root[data-theme="dark"] {
+    color-scheme: dark;
+    --bg: #121726;
+    --card: #1c2338;
+    --ink: #e8ecf8;
+    --line: #36405f;
+    --accent: #93a0ff;
+    --on: #121726;
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    margin: 0;
+    background: var(--bg);
+    color: var(--ink);
+    font: 500 16px "Bricolage Grotesque", system-ui, sans-serif;
+}
+
+main {
+    max-width: 720px;
+    margin: auto;
+    padding: 32px 16px 180px;
+}
+
+h1 {
+    margin: 0 0 24px;
+}
+
+h2 {
+    align-self: flex-start;
+    margin: 0;
+    font-size: 14px;
+}
+
+button {
+    border: 0;
+    background: none;
+    color: inherit;
+    cursor: pointer;
+    font: inherit;
+    -webkit-tap-highlight-color: transparent;
+}
+
+button:focus-visible {
+    outline: 3px solid var(--accent);
+    outline-offset: 3px;
+}
+
+.grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(260px, 1fr));
+    gap: 12px;
+}
+
+section {
+    display: flex;
+    min-height: 150px;
+    flex-direction: column;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 20px;
+    border-radius: 16px;
+    background: var(--card);
+}
+
+.btn {
+    display: inline-flex;
+    min-width: 150px;
+    min-height: 48px;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 12px 22px;
+    border-radius: 12px;
+    background: var(--accent);
+    color: var(--on);
+    transition: transform .2s var(--spring);
+}
+
+.btn:hover {
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: scale(.94);
+}
+
+/* Loading dots replace the label while the button is busy. */
+.dots {
+    display: inline-flex;
+    gap: 5px;
+}
+
+.dots i {
+    width: 8px;
+    height: 8px;
+    border-radius: 50%;
+    background: currentColor;
+    animation: hop 1s infinite ease-in-out;
+}
+
+.dots i:nth-child(2) {
+    animation-delay: .15s;
+}
+
+.dots i:nth-child(3) {
+    animation-delay: .3s;
+}
+
+@keyframes hop {
+    0%, 60%, 100% {
+        transform: none;
+        opacity: .4;
+    }
+
+    30% {
+        transform: translateY(-7px);
+        opacity: 1;
+    }
+}
+
+.load .dots,
+.load.busy .label {
+    display: none;
+}
+
+.load.busy .dots {
+    display: inline-flex;
+}
+
+.bubble {
+    padding: 18px 18px 12px;
+    border: 2px solid var(--line);
+    border-radius: 18px 18px 18px 4px;
+}
+
+/* Popup menus use the same spring-open animation and close on Escape. */
+.wrap {
+    position: relative;
+}
+
+.menu {
+    position: absolute;
+    top: calc(100% + 8px);
+    left: 50%;
+    z-index: 2;
+    width: 180px;
+    margin: 0;
+    padding: 6px;
+    transform: translate(-50%, -8px) scale(.95);
+    transform-origin: top;
+    border: 1px solid var(--line);
+    border-radius: 12px;
+    background: var(--card);
+    list-style: none;
+    opacity: 0;
+    visibility: hidden;
+    transition: .25s var(--spring);
+}
+
+.menu button {
+    width: 100%;
+    padding: 10px;
+    border-radius: 8px;
+    text-align: left;
+}
+
+.menu button:hover,
+.menu button:focus-visible {
+    background: var(--bg);
+}
+
+[aria-expanded="true"] + .menu {
+    transform: translate(-50%, 0) scale(1);
+    opacity: 1;
+    visibility: visible;
+}
+
+.chev {
+    width: 9px;
+    height: 9px;
+    transform: translateY(-2px) rotate(45deg);
+    border: solid currentColor;
+    border-width: 0 2px 2px 0;
+    transition: transform .3s var(--spring);
+}
+
+[aria-expanded="true"] .chev {
+    transform: translateY(2px) rotate(225deg);
+}
+
+/* Kebab dots fan outward when their menu opens. */
+.kebab {
+    position: relative;
+    width: 48px;
+    height: 48px;
+    border: 2px solid var(--line);
+    border-radius: 50%;
+}
+
+.kebab i {
+    position: absolute;
+    top: 19px;
+    left: 19px;
+    width: 6px;
+    height: 6px;
+    transform: translateY(-10px);
+    border-radius: 50%;
+    background: currentColor;
+    transition: transform .3s var(--spring);
+}
+
+.kebab i:nth-child(2) {
+    transform: none;
+}
+
+.kebab i:last-child {
+    transform: translateY(10px);
+}
+
+.kebab[aria-expanded="true"] i:first-child {
+    transform: translateX(-10px);
+}
+
+.kebab[aria-expanded="true"] i:last-child {
+    transform: translateX(10px);
+}
+
+/* Three bars morph into a close icon when the menu is pressed. */
+.burger {
+    position: relative;
+    width: 48px;
+    height: 48px;
+}
+
+.burger i {
+    position: absolute;
+    top: 22px;
+    left: 10px;
+    width: 28px;
+    height: 3px;
+    transform: translateY(-9px);
+    border-radius: 2px;
+    background: currentColor;
+    transition: .3s var(--spring);
+}
+
+.burger i:nth-child(2) {
+    transform: none;
+}
+
+.burger i:last-child {
+    transform: translateY(9px);
+}
+
+.burger[aria-pressed="true"] i:first-child {
+    transform: rotate(45deg);
+}
+
+.burger[aria-pressed="true"] i:nth-child(2) {
+    opacity: 0;
+}
+
+.burger[aria-pressed="true"] i:last-child {
+    transform: rotate(-45deg);
+}
+
+/* A short stretch on press gives the switch a tactile response. */
+.switch {
+    width: 68px;
+    height: 36px;
+    padding: 4px;
+    border-radius: 20px;
+    background: var(--line);
+    transition: background .25s;
+}
+
+.switch i {
+    display: block;
+    width: 28px;
+    height: 28px;
+    border-radius: 14px;
+    background: var(--card);
+    transition: .3s var(--spring);
+}
+
+.switch:active i {
+    width: 36px;
+}
+
+.switch[aria-checked="true"] {
+    background: var(--accent);
+}
+
+.switch[aria-checked="true"] i {
+    transform: translateX(32px);
+}
+
+.switch[aria-checked="true"]:active i {
+    transform: translateX(24px);
+}
+
+@media (prefers-reduced-motion: reduce) {
+    *,
+    *::before,
+    *::after {
+        animation-duration: .01ms !important;
+        animation-iteration-count: 1 !important;
+        transition-duration: .01ms !important;
+    }
+}
