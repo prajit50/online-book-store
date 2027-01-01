@@ -27,7 +27,7 @@ if ($search !== '') {
     <div>
         <h1>Books</h1>
         <p class="muted">Add, edit, and organize your catalog.</p>
-    </div><a class="btn" href="add-book.php">+ Add book</a>
+    </div><a class="btn" href="add-book.php"><span class="icon-plus" aria-hidden="true"></span> Add book</a>
 </div>
 <form class="filters" method="get"><input name="search" value="<?= e($search) ?>"
         placeholder="Search title or author"><button class="btn">Search</button></form>
